@@ -1,0 +1,17 @@
+Simple CTF  TryHackMe
+Alright 
+My first full pentest from scratch. Took longer than I expected but I learned more from this one room than anything else.
+
+What I found:
+Ran Nmap and spotted three ports — FTP on 21, HTTP on 80, and SSH on 2222 instead of the default port which already felt suspicious. Tried anonymous FTP login on a whim and it actually worked. Found a file that gave me a clue.
+
+Getting in:
+Gobuster found a hidden directory. The site was running CMS Made Simple — searchsploit told me it was vulnerable to CVE-2019-9053. Used that to pull credentials, then Hydra to brute-force SSH.
+
+Getting root:
+Once inside I needed to escalate. Checked GTFOBins and vim was my way out. Got root.
+
+What this taught me:
+Always try anonymous FTP. Lowkey enumeration isn't boring, it's everything.
+
+
