@@ -1,0 +1,56 @@
+TRYHACKME CTF Collection Vol 2 WRITE UP
+TOOLS: Burpsuite,cyberchef,gobuster,gemini,claude
+
+I started the machine, got the IP, and then ran it through nmap to identify the open ports and services running.
+
+Found ssh/22 and http/80.
+
+From the above I could tell there was a webpage I could explore, that's from the http/80.
+
+Looked at the page and found an interesting website... read it all and then moved to the page code where I found some interesting clues to the eggs.
+
+So upon my knowledge, I used gobuster to find hidden directories. I found robots.txt, login/, small, with some other dirs.
+
+In robots.txt there were two encoded messages, one of it was hex and the other was base64.
+
+I proceeded decoding the hex in the terminal (echo "..." | xxd -r -p), we got our 1st egg from this.
+
+The base64 was just layered base64... I decoded base64 multiple times to get the egg and that was our 2nd egg.
+
+In the login page was a form (just a form), I checked the page source and found our 3rd egg.
+
+Seeing the form in the login page I guessed there could be an SQLi, so I tested in Burp and found it has a time-based SQLi.
+
+Proceeded to use sqlmap to get the database and tables. Found two tables, and one of it was "easter 4" with the egg as value, so our 4th egg was found. The other table contained a name and password... and we did put the password in the login form and there our 5th egg was.
+
+Having expanded all my brain's options, I looked at the clue for the 6th and then it was a response header. So I used Burp Suite to look at the response header and found the 6th egg.
+
+Using Burp I found the cookie=0, so I changed it to 1 just out of curiosity and found an egg, the 7th egg.
+
+On the site there was a clue that said something like "You need Safari 13 on iOS 13.1.2 to view this message. If you are rich enough"... it was hinting at spoofing... I didn't know how to spoof so I asked Claude how to do it, and so I used curl in the terminal and then found the 8th egg.
+
+There was a button on the page that redirects you to another page, say page 1, and then page 1 instantly redirects you to another page with "the end of the world" which had an egg, the 13th egg. Page 1 on the other hand has an egg in the page source, so we got the 9th egg.
+
+There was a link in text that redirects you to a page that said you must be from TryHackMe to get the free voucher. All I did was change the referer to tryhackme.com and found the egg, that was the 10th egg.
+
+There was a dropdown option asking to feed "egg" but there was no egg in the dropdown, so I used Burp to change the option from what I entered (I think I entered "tyre") and then changed "tyre" to "egg" and then submitted and got the 11th egg.
+
+The clue for the 12th egg was "fake JS file"... so I checked the console and went to Network, refreshed the page, and then found a JS file, opened it, and there was a hex string. This time I used CyberChef to decode it and then found the 12th egg.
+
+Looking at the page source there was this long base64 code, so I copied it and then used CyberChef to decode. Later found out it was a PNG, so I downloaded the PNG from CyberChef, and then there was the 14th egg in the image.
+
+For the 15th egg, there was Game 1 and Game 2 on the page.
+
+Game 1 had an input field that hashed whatever word you put in, and rejected numbers and spaces. It also had a hint (hashed), so I input the lowercase alphabet and uppercase together without spaces and then got the hashed version... I could map the hashed letters to the hint and get the answer... but it's 2026, too much work. I made Claude do it and found the 15th egg.
+
+Game 2 was a page with 3 buttons that required I pressed all three buttons at once, and so I used Burp and added `button2=Button2&button3=Button3&submit=Submit` and then I got the 16th egg.
+
+With the 17th egg there was this binary code in the page source, so I gave it to Gemini to decode and it did decode... I really didn't know how to decode it because CyberChef kept cooking gibberish, so I resorted to Gemini.
+
+The 18th egg was setting a custom request header "egg" and value "yes." So I just added `egg: yes` to the Burp request header and then I got the egg.
+
+The 19th egg stems from the early gobuster we did... there was a "small" directory, I checked it out and found the egg sitting there.
+
+The 20th egg was pretty much to POST `username=DesKel&password=heIsDumb`... so I used curl to POST it and there was the egg sitting pretty waiting for me.
+
+That's it, a walkthrough or maybe my thought process on how I finished this CTF. Hope it helps.
